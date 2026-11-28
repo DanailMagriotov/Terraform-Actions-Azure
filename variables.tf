@@ -36,6 +36,7 @@ variable "mssql_administrator_login_name" {
 variable "mssql_administrator_password" {
   type        = string
   description = "Admin password"
+  sensitive = true
 }
 variable "firewall_rule_name" {
   type        = string

@@ -6,9 +6,10 @@
 *.user
 *.suo
 
-# Terraform goes in its own repository
 /Task4/
 .terraform/
 *.tfstate
 *.tfstate.*
 tfplan
+*.tfvars
+*.tfvars.json
