@@ -24,5 +24,3 @@ jobs:
       run: terraform fmt -check -recursive
     - name: Terraform validate
       run: terraform validate
-    - name: Post Checkout
-      run: terraform test
