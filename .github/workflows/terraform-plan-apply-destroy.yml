@@ -117,6 +117,10 @@ jobs:
     steps:
     - name: Checkout the code
       uses: actions/checkout@v4
+    - name: Login via Azure CLI
+      uses: azure/login@v2
+      with:
+        creds: ${{ secrets.AZURE_CREDENTIALS }}
     - name: Setup Terraform
       uses: hashicorp/setup-terraform@v3
       with:
