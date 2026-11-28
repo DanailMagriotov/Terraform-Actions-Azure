@@ -1,4 +1,4 @@
-name: Terraform Plan
+name: Terraform Plan, Apply and Destroy
 
 on:
   push:
@@ -10,6 +10,18 @@ env:
   ARM_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
   ARM_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
   ARM_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+
+  TF_VAR_mssql_administrator_login_name: ${{ secrets.MSSQL_ADMINISTRATOR_LOGIN_NAME }}
+  TF_VAR_mssql_administrator_password: ${{ secrets.MSSQL_ADMINISTRATOR_PASSWORD }}
+  TF_VAR_resource_group_name: "TaskBoard12345"
+  TF_VAR_resource_group_location: "Spain Central"
+  TF_VAR_app_service_plan_name: "Free01"
+  TF_VAR_app_service_name: "TaskBoardDanata"
+  TF_VAR_mssql_server_name: "danataserver"
+  TF_VAR_mssql_database_name: "DanatasDB"
+  TF_VAR_firewall_rule_name: "Zashtita"
+  TF_VAR_github_repo_url: "https://github.com/DanailMagriotov/TaskBoardWebbApp"
+  
 jobs:
   terraform-sc:
     name: Create storage contаiner in Azure
