@@ -1,0 +1,28 @@
+name: Terraform Test
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  terraform-test:
+    name: Validate and Test Terraform
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout the code
+      uses: actions/checkout@v4
+    - name: Setup Terraform
+      uses: hashicorp/setup-terraform@v3
+      with:
+          terraform_wrapper: false
+    - name: Terraform Init
+      run: terraform init -backend=false
+    - name: Terraform format
+      run: terraform fmt -recursive
+    - name: Terraform validate
+      run: terraform validate
+    - name: Post Checkout
+      run: terraform test
