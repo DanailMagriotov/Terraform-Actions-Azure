@@ -71,4 +71,4 @@ jobs:
     - name: Terraform Init
       run: terraform init -backend=false
     - name: Terraform Destroy
-      run: terraform destroy
+      run: terraform destroy -auto-approve
