@@ -13,7 +13,7 @@ env:
 jobs:
   terraform-sc:
     name: Create storage conteiner in Azure
-    runs-on: ububuntu-latest
+    runs-on: ubuntu-latest
 
     env:
       TF_STATE_RG: "TaskboardStorageRG"
