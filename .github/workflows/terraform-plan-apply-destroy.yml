@@ -11,6 +11,45 @@ env:
   ARM_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
   ARM_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
 jobs:
+  terraform-sc:
+    name: Create storage conteiner in Azure
+    runs-on: ububuntu-latest
+
+    env:
+      TF_STATE_RG: "TaskboardStorageRG"
+      TF_STATE_SA: "sttaskboarddanata"
+      TF_STATE_CONTAINER: "tfstate"
+      LOCATION: "spaincentral"
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        
+      - name: Azure Login
+        uses: azure/login@v2
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+
+      - name: Create Terraform Backend Storage
+        uses: azure/cli@v2
+        with:
+          inlineScript: |
+            az group create --name $TF_STATE_RG --location $LOCATION
+
+            az storage account create \
+              --resource-group $TF_STATE_RG \
+              --name $TF_STATE_SA \
+              --sku Standard_LRS \
+              --encryption-services blob \
+              --min-tls-version TLS1_2 \
+              --allow-blob-public-access false
+
+            az storage container create \
+              --name $TF_STATE_CONTAINER \
+              --account-name $TF_STATE_SA \
+              --auth-mode login
+
+
   terraform-plan:
     name: Terraform Plan
     runs-on: ubuntu-latest
