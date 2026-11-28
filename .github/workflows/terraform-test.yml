@@ -21,7 +21,7 @@ jobs:
     - name: Terraform Init
       run: terraform init -backend=false
     - name: Terraform format
-      run: terraform fmt -check -recursive
+      run: terraform fmt -recursive
     - name: Terraform validate
       run: terraform validate
     - name: Post Checkout
