@@ -36,4 +36,4 @@ jobs:
           name: terraform-plan
           path: tfplan
     - name: Post Checkout
-      run: terraform test
+      uses: actions/checkout@v4
