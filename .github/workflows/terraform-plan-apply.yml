@@ -55,3 +55,20 @@ jobs:
         name: tfplan
     - name: Terraform Apply
       run: terraform apply -auto-approve tfplan
+
+  terraform-destroy:
+    name: Terraform Destroy
+    runs-on: ubuntu-latest
+    needs: terraform-apply
+
+    steps:
+    - name: Checkout the code
+      uses: actions/checkout@v4
+    - name: Setup Terraform
+      uses: hashicorp/setup-terraform@v3
+      with:
+          terraform_wrapper: false
+    - name: Terraform Init
+      run: terraform init -backend=false
+    - name: Terraform Destroy
+      run: terraform destroy
