@@ -17,7 +17,7 @@ resource "random_integer" "ri" {
 }
 
 resource "azurerm_resource_group" "randomrg" {
-  name     = var.resource_group_name
+  name     = "${var.resource_group_name}${random_integer.ri.result}"
   location = var.resource_group_location
 }
 
