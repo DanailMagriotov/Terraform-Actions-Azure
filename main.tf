@@ -22,7 +22,7 @@ resource "azurerm_resource_group" "randomrg" {
 }
 
 resource "azurerm_service_plan" "svcplan" {
-  name                = var.app_service_plan_name
+  name                = "${var.app_service_plan_name}${random_integer.ri.result}"
   resource_group_name = azurerm_resource_group.randomrg.name
   location            = azurerm_resource_group.randomrg.location
   os_type             = "Linux"
@@ -30,7 +30,7 @@ resource "azurerm_service_plan" "svcplan" {
 }
 
 resource "azurerm_linux_web_app" "alwa" {
-  name                = var.app_service_name
+  name                = "${var.app_service_name}${random_integer.ri.result}"
   resource_group_name = azurerm_resource_group.randomrg.name
   location            = azurerm_service_plan.svcplan.location
   service_plan_id     = azurerm_service_plan.svcplan.id
@@ -57,7 +57,7 @@ resource "azurerm_app_service_source_control" "repo" {
 }
 
 resource "azurerm_mssql_server" "server" {
-  name                         = var.mssql_server_name
+  name                         = "${var.mssql_server_name}${random_integer.ri.result}"
   resource_group_name          = azurerm_resource_group.randomrg.name
   location                     = azurerm_resource_group.randomrg.location
   version                      = "12.0"
@@ -67,7 +67,7 @@ resource "azurerm_mssql_server" "server" {
 }
 
 resource "azurerm_mssql_database" "database" {
-  name                 = var.mssql_database_name
+  name                 = "${var.mssql_database_name}${random_integer.ri.result}"
   server_id            = azurerm_mssql_server.server.id
   collation            = "SQL_Latin1_General_CP1_CI_AS"
   max_size_gb          = 2
@@ -82,7 +82,7 @@ resource "azurerm_mssql_database" "database" {
 }
 
 resource "azurerm_mssql_firewall_rule" "fwrule" {
-  name             = var.firewall_rule_name
+  name             = "${var.firewall_rule_name}${random_integer.ri.result}"
   server_id        = azurerm_mssql_server.server.id
   start_ip_address = "0.0.0.0"
   end_ip_address   = "0.0.0.0"
