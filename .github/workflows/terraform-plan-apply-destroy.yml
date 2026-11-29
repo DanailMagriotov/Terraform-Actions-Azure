@@ -13,7 +13,7 @@ env:
 
   TF_VAR_mssql_administrator_login_name: ${{ secrets.MSSQL_ADMINISTRATOR_LOGIN_NAME }}
   TF_VAR_mssql_administrator_password: ${{ secrets.MSSQL_ADMINISTRATOR_PASSWORD }}
-  TF_VAR_resource_group_name: "TaskBoard12345"
+  TF_VAR_resource_group_name: "TaskBoard"
   TF_VAR_resource_group_location: "Spain Central"
   TF_VAR_app_service_plan_name: "Free01"
   TF_VAR_app_service_name: "TaskBoardDanata"
@@ -117,6 +117,10 @@ jobs:
     steps:
     - name: Checkout the code
       uses: actions/checkout@v4
+    - name: Login via Azure CLI
+      uses: azure/login@v2
+      with:
+        creds: ${{ secrets.AZURE_CREDENTIALS }}
     - name: Setup Terraform
       uses: hashicorp/setup-terraform@v3
       with:
@@ -129,7 +133,4 @@ jobs:
       uses: azure/cli@v2
       with:
         inlineScript: |
-          az storage container delete \
-            --name tfstate \
-            --account-name sttaskboarddanata \
-            --auth-mode login
+          az group delete --name TaskboardStorageRG --yes --no-wait
