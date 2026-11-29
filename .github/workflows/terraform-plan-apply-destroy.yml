@@ -133,7 +133,4 @@ jobs:
       uses: azure/cli@v2
       with:
         inlineScript: |
-          az storage container delete \
-            --name tfstate \
-            --account-name sttaskboarddanata \
-            --auth-mode login
+          az group delete --name TaskboardStorageRG --yes --no-wait
